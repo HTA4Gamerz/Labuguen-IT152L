@@ -1,0 +1,13 @@
+<form (ngSubmit)="onSubmit()" #f="ngForm">
+  <div>
+    <label>Title</label>
+    <input type="text" name="title" [(ngModel)]="form.title" required>
+  </div>
+  
+  <div>
+    <label>Content</label>
+    <textarea name="body" [(ngModel)]="form.body" required></textarea>
+  </div>
+
+  <button type="submit">Publish Post</button>
+</form>

@@ -1,0 +1,10 @@
+# Dependency directories
+node_modules/
+dist/
+.angular/
+
+# Environment/Build files
+.vs/
+bin/
+obj/
+*.log
