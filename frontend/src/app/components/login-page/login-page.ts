@@ -1,19 +1,25 @@
-import { Component } from '@angular/core';
+// src/app/components/login-page/login-page.ts
+import { Component, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
-import { TokenStorageService } from '../../services/token-storage.service';
+import { FormsModule } from '@angular/forms';
+import { Auth } from '../../services/auth'; // Ensure this path points to your auth.ts
 
-@Component({ selector: 'app-login-page', templateUrl: './login-page.component.html' })
+@Component({
+  selector: 'app-login-page',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './login-page.html'
+})
 export class LoginPageComponent {
-  form: any = { username: '', password: '' };
+  username = '';
+  password = '';
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient, private router: Router, private tokenService: TokenStorageService) {}
-
-  onSubmit() {
-    this.http.post<any>("https://localhost:7161/api/login", this.form)
-      .subscribe(data => {
-        this.tokenService.saveToken(data.token);
-        this.router.navigate(['/']);
+  onLogin() {
+    Auth.login(this.http, { username: this.username, password: this.password })
+      .subscribe({
+        next: (res: any) => console.log('Response:', res),
+        error: (err: any) => console.error('Error:', err)
       });
   }
 }

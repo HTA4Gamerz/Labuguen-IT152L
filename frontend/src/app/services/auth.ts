@@ -1,4 +1,7 @@
-import { Service } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 
-@Service()
-export class Auth {}
+export const Auth = {
+  login: (http: HttpClient, credentials: any) => {
+    return http.post('http://localhost:5125/api/posts/login', credentials);
+  }
+};

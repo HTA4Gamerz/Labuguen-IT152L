@@ -1,15 +1,7 @@
-<form name="form" (ngSubmit)="onSubmit()" #f="ngForm">
-  <label for="username">Username</label>
-  <input type="text" name="username" [(ngModel)]="form.username" required />
-  
-  <label for="password">Password</label>
-  <input type="password" name="password" [(ngModel)]="form.password" required />
-  
-  <label for="firstName">First Name</label>
-  <input type="text" name="firstName" [(ngModel)]="form.firstName" required />
-  
-  <label for="lastName">Last Name</label>
-  <input type="text" name="lastName" [(ngModel)]="form.lastName" required />
-  
-  <button type="submit">Submit</button>
-</form>
+<div class="auth-container">
+  <h2>Create Account</h2>
+  <input [(ngModel)]="username" placeholder="Username">
+  <input [(ngModel)]="password" type="password" placeholder="Password">
+  <button (click)="onRegister()">Register</button>
+  <p>Already have an account? <a routerLink="/login">Login here</a></p>
+</div>

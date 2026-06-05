@@ -1,15 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
 
-@Component({ selector: 'app-register-page', templateUrl: './register-page.component.html' })
+@Component({
+  selector: 'app-register-page',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './register-page.html'
+})
 export class RegisterPageComponent {
-  form: any = { username: '', password: '', firstName: '', lastName: '' };
+  username = '';
+  password = '';
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient, private router: Router) { }
-
-  onSubmit() {
-    this.http.post("https://localhost:7161/api/register", this.form)
-      .subscribe(() => this.router.navigate(['/login']));
+  onRegister() {
+    this.http.post('http://localhost:5125/api/posts/register', {
+      username: this.username,
+      password: this.password
+    }).subscribe({
+      next: (res) => alert('Registration Successful!'),
+      error: (err) => console.error(err)
+    });
   }
 }
